@@ -1,6 +1,6 @@
-spring:
+  spring:
   mongodb:
-    uri: mongodb://admin:password@localhost:27017/makemytrip?authSource=admin
+    uri: ${MONGODB_URI}
 
   data:
     mongodb:
