@@ -2,7 +2,7 @@ import axios from "axios";
 
 
 
-const BACKEND_URL = "https://make-my-trip-clone-springboot-qkwj.onrender.com/";
+const BACKEND_URL = "https://make-my-trip-clone-springboot-qkwj.onrender.com";
 
 export const login = async (email, password) => {
   try {
