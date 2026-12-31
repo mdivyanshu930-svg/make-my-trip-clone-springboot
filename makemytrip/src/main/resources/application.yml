@@ -1,7 +1,0 @@
-spring:
-  mongodb:
-    uri: mongodb://admin:password@localhost:27017/makemytrip?authSource=admin
-
-  data:
-    mongodb:
-      auto-index-creation: true
