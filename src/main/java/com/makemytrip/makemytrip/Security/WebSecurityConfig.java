@@ -27,27 +27,34 @@ public class WebSecurityConfig {
         return httpSecurity.build();
     }
 
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration configuration = new CorsConfiguration();
+    
+@Bean
+public CorsConfigurationSource corsConfigurationSource() {
+    CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-                Arrays.asList("http://localhost:3000")
-        );
+    configuration.setAllowedOrigins(
+            Arrays.asList(
+                    "http://localhost:3000",
+                    "https://make-my-trip-clone-springboot-1-fbbv.onrender.com"
+            )
+    );
 
-        configuration.setAllowedMethods(
-                Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS")
-        );
+    configuration.setAllowedMethods(
+            Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS")
+    );
 
-        configuration.setAllowedHeaders(
-                Arrays.asList("*")
-        );
+    configuration.setAllowedHeaders(
+            Arrays.asList("*")
+    );
 
-        UrlBasedCorsConfigurationSource source =
-                new UrlBasedCorsConfigurationSource();
+    configuration.setAllowCredentials(true);
 
-        source.registerCorsConfiguration("/**", configuration);
+    UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
 
-        return source;
-    }
+    source.registerCorsConfiguration("/**", configuration);
+
+    return source;
+}
+
 }
